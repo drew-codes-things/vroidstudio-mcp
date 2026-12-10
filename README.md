@@ -1,9 +1,31 @@
+<div align="center">
+
 # vroidstudio-mcp
 
-`vroidstudio-mcp` is an adapter between **VRoid Studio 2.17.1** and AI agents. It lets an MCP client
-(any MCP client) create and edit characters in the real editor: pick presets, move
-sliders, change colors, frame the camera, inspect the result, and save, all under the agent's
-control, while you keep working in VRoid Studio as usual.
+**Let an AI agent build characters in the real VRoid Studio. A BepInEx plugin serves MCP from inside the editor, so any MCP client can pick presets, move sliders, change colours, look at the rendered model, save and export VRM, while you keep working in VRoid Studio as usual.**
+
+[![C#](https://img.shields.io/badge/c%23-.NET%206-512BD4?style=flat-square&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![BepInEx](https://img.shields.io/badge/BepInEx-6%20IL2CPP-orange?style=flat-square)](https://docs.bepinex.dev/)
+[![MCP](https://img.shields.io/badge/MCP-HTTP-black?style=flat-square)](https://modelcontextprotocol.io/)
+[![VRoid Studio](https://img.shields.io/badge/VRoid%20Studio-2.17.1-1E90FF?style=flat-square)](https://vroid.com/en/studio)
+[![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
+
+</div>
+
+---
+
+## Contents
+
+- [Features](#features)
+- [How it works](#how-it-works)
+- [Requirements](#requirements) and [Installation](#installation)
+- [Getting started](#getting-started)
+- [Configuration](#configuration)
+- [Security](#security)
+- [Documentation for developers](#documentation-for-developers)
+- [Legal](#legal) and [License](#license)
+
+---
 
 ## Features
 
@@ -31,6 +53,8 @@ by default, `0.0` for VRM 0.x) through the editor's own exporter, with the name 
 the metadata. It never replaces an existing file unless `overwrite` is true. See
 [docs/external-api.md](docs/external-api.md).
 
+---
+
 ## How it works
 
 - The plugin attaches to VRoid Studio's **own internal API** and calls it directly. It does **not**
@@ -48,6 +72,8 @@ the metadata. It never replaces an existing file unless `overwrite` is true. See
   paths and anything outside the roots are refused with "outside the allowed folders". Folder names are
   compared case-insensitively on real Windows and case-sensitively under Wine and Proton, where every
   drive is backed by Unix directories.
+
+---
 
 ## Requirements
 
@@ -89,6 +115,8 @@ labels/                         readable preset names
 README.md  LICENSE
 ```
 
+---
+
 ## Getting started
 
 Point your MCP client at the local endpoint. For example:
@@ -100,6 +128,8 @@ Point your MCP client at the local endpoint. For example:
 Then just ask the agent for what you want, for instance: *"Create a female character, give her a
 short bob and green eyes, then save it as `VRoidStudioMcp/bob.vroid`."* The agent inspects the current sections,
 presets and parameters, applies changes, and checks the result on the rendered preview.
+
+---
 
 ## Configuration
 
@@ -124,6 +154,8 @@ If the preview feels slow, set `render_scale` to `1`.
 The address (and these toggles) can also be edited inside VRoid Studio: open **Settings** from the
 account icon and look for the **Programmatic Control (MCP)** section at the top.
 
+---
+
 ## Documentation for developers
 
 - [docs/internal-api.md](docs/internal-api.md), the reverse-engineered internal API of VRoid Studio.
@@ -135,6 +167,8 @@ account icon and look for the **Programmatic Control (MCP)** section at the top.
 
 [docs/artist-agent-prompt.md](docs/artist-agent-prompt.md) is an example system prompt for an agent
 that acts as a character artist.
+
+---
 
 ## Security
 
@@ -165,6 +199,8 @@ trust.
 ## macOS
 
 macOS is not supported. See [docs/macos.md](docs/macos.md).
+
+---
 
 ## Legal
 
