@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/vroidstudio-mcp-banner.png" alt="A pink-haired character with green eyes in a teal hoodie rendered in VRoid Studio, next to the MCP tool calls (create, select_preset, set_param, screenshot) that built her" width="100%">
+
 # vroidstudio-mcp
 
 **Let an AI agent build characters in the real VRoid Studio. A BepInEx plugin serves MCP from inside the editor, so any MCP client can pick presets, move sliders, change colours, look at the rendered model, save and export VRM, while you keep working in VRoid Studio as usual.**
